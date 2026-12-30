@@ -1,6 +1,6 @@
 # Louden
 
-Louden is a small PipeWire filter that makes quiet laptop speakers louder and more even, for anyone who runs Linux on a laptop.
+Louden is a small PipeWire filter for Linux laptop speakers that sound quiet or tinny. It evens out the volume, and with your laptop's own tuning it also corrects the sound and holds back buzz.
 
 [![build](https://github.com/VeerajSai/louden/actions/workflows/build.yml/badge.svg)](https://github.com/VeerajSai/louden/actions/workflows/build.yml)
 
@@ -78,9 +78,9 @@ Too much volume can damage small speakers. Start low, and use it at your own ris
 
 ## Tested laptops
 
-| Laptop | System | Result |
-|---|---|---|
-| ASUS Zenbook UX5401ZAS | Garuda Linux, PipeWire 1.6.12 | Works, imported tuning with lower limits |
+| Laptop | System | Result | Reported by |
+|---|---|---|---|
+| ASUS Zenbook UX5401ZAS | Garuda Linux, PipeWire 1.6.12 | Works, imported tuning with lower limits | [VeerajSai](docs/benchmarks.md) |
 
 To add yours, [fill in this form](https://github.com/VeerajSai/louden/issues/new?template=laptop.yml), also if it doesn't work.
 
