@@ -32,7 +32,7 @@ It works for every app, with no window and no extra process. [How I measured](do
 
 ## Louden and Dolby
 
-My laptop has Dolby built in on Windows, but Linux has nothing like it out of the box. I measured both on that same laptop.
+My laptop comes with Dolby on Windows, but not on Linux. I measured both on that same laptop.
 
 | | Louden on Linux | Dolby on Windows |
 |---|:---:|:---:|
