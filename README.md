@@ -10,11 +10,15 @@
 [![release](https://img.shields.io/github/v/release/VeerajSai/louden?style=flat-square&labelColor=0B0B0C&color=FF6A00)](https://github.com/VeerajSai/louden/releases/latest)
 [![license](https://img.shields.io/badge/license-LGPL--3.0--or--later-FF6A00?style=flat-square&labelColor=0B0B0C)](LICENSE)
 
-**[Install](#install)** · **[Import a tuning](#import-your-laptops-tuning)** · **[How it works](#how-it-works)** · **[Benchmarks](#benchmarks)** · **[Tested laptops](#tested-laptops)**
+**[Louden and Dolby](#louden-and-dolby)** · **[Install](#install)** · **[Import a tuning](#import-your-laptops-tuning)** · **[How it works](#how-it-works)** · **[Benchmarks](#benchmarks)** · **[Tested laptops](#tested-laptops)**
 
 </div>
 
 Louden is a small PipeWire filter for Linux laptop speakers that sound quiet or tinny. It evens out the volume, and with your laptop's own tuning it also corrects the sound and holds back buzz.
+
+<!-- VIDEO: on GitHub, edit this file and drop louden-intro.mp4 on this line -->
+
+<p align="center"><img src=".github/assets/dolby.webp" alt="57 times smaller than the Dolby code on the same laptop. Louden is 0.1 MB with no background service. Dolby on Windows is 5.8 MB plus a service that is always running." width="100%"></p>
 
 <p align="center"><img src=".github/assets/levels.webp" alt="Loudness of a test signal with a quiet, a normal and a loud part. The gap between quiet and loud is 18 dB without Louden and 2 dB with it." width="100%"></p>
 
@@ -25,6 +29,21 @@ Louden is a small PipeWire filter for Linux laptop speakers that sound quiet or 
 | **1.1%** of one P-core | **0%** | **3 to 5 MB** | **0.1 MB** | **8.3 ms** |
 
 It works for every app, with no window and no extra process. [How I measured](docs/benchmarks.md).
+
+## Louden and Dolby
+
+My laptop has Dolby built in on Windows, but Linux has nothing like it out of the box. I measured both on that same laptop.
+
+| | Louden on Linux | Dolby on Windows |
+|---|:---:|:---:|
+| Audio code on disk | **0.1 MB** | 5.8 MB |
+| Background service | **None** | 2 processes, always running |
+| CPU while playing, of one core | 1.1% | 1.7% (0.3 to 3.5% between runs) |
+| Works on Linux | **Yes** | No |
+| Auto volume, EQ, band limits | Yes | Yes |
+| Surround, dialogue boost, headphones | No | **Yes** |
+
+The size and the missing service are clear differences. The CPU numbers are too close and too noisy to call, and they come from two different systems. I have not compared the sound with instruments. [How I measured](docs/dolby.md).
 
 ## Install
 

@@ -57,3 +57,5 @@ This is the sum of the delays in the code: 5 ms to look ahead for the auto volum
 ## Disk: about 0.1 MB
 
 The installed files with a tuning add up to 101,448 bytes. The plugin itself is 87,344.
+
+Louden and Dolby on the same laptop: [dolby.md](dolby.md).
