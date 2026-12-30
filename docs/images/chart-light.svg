@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 212" width="640" height="212" role="img" aria-label="8-band limiter, time per frame, lower is better. LSP Plugins 570 ns, Louden 29 ns. Intel Core i5-12500H.">
+<g font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" fill="#1f2328">
+  <text x="0" y="28" font-size="25" font-weight="600">8-band limiter, time per frame (lower is better)</text>
+  <text x="0" y="94" font-size="23">LSP Plugins</text>
+  <path fill="#8c959f" d="M136 66h396a4 4 0 0 1 4 4v32a4 4 0 0 1 -4 4h-396z"/>
+  <text x="548" y="94" font-size="23" font-weight="600">570 ns</text>
+  <text x="0" y="150" font-size="23">Louden</text>
+  <path fill="#d97706" d="M136 122h16.4a4 4 0 0 1 4 4v32a4 4 0 0 1 -4 4h-16.4z"/>
+  <text x="168" y="150" font-size="23" font-weight="600">29 ns</text>
+  <text x="0" y="200" font-size="19" fill="#59636e">Intel Core i5-12500H, one P-core, stereo, 48 kHz</text>
+</g>
+</svg>
