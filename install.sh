@@ -6,6 +6,20 @@ R="$(cd "$(dirname "$0")" && pwd)"
 . "$R/common.sh"
 START=40 # % volume after the first install
 
+[ "$(uname -m)" = x86_64 ] || die "this machine is $(uname -m), and Louden only works on x86-64."
+# need NAME COMMAND MAJOR MINOR
+need() {
+    local v
+    v=$("$2" --version 2>/dev/null </dev/null | sed -nE 's/^Linked with [^ ]+ ([0-9]+\.[0-9]+[^ ]*).*/\1/p') || true
+    if ! [[ "$v" =~ ^([0-9]+)\.([0-9]+) ]]; then
+        echo "Warning: could not read the $1 version, Louden needs $3.$4 or newer." >&2
+    elif ((10#${BASH_REMATCH[1]} < $3 || (10#${BASH_REMATCH[1]} == $3 && 10#${BASH_REMATCH[2]} < $4))); then
+        die "$1 $v is too old, Louden needs $3.$4 or newer."
+    fi
+}
+need PipeWire pipewire 1 0
+need WirePlumber wireplumber 0 5
+
 LIB="$R/liblouden.so"
 [ -f "$LIB" ] || LIB="$R/target/release/liblouden.so"
 [ -f "$LIB" ] || die "liblouden.so not found, run ./build.sh first"
