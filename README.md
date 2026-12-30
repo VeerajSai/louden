@@ -12,7 +12,7 @@
 
 Louden is a small PipeWire filter for Linux laptop speakers that sound quiet or tinny. It evens out the volume, and with your laptop's own tuning it also corrects the sound and holds back buzz.
 
-<!-- VIDEO: on GitHub, edit this file and drop louden-intro.mp4 on this line -->
+https://github.com/user-attachments/assets/3eaa69b3-9605-4229-bc3b-dcac7553c44d
 
 <p align="center"><img src=".github/assets/levels.webp" alt="Loudness of a test signal with a quiet, a normal and a loud part. The gap between quiet and loud is 18 dB without Louden and 2 dB with it." width="100%"></p>
 
