@@ -1,0 +1,12 @@
+[package]
+name = "louden-ladspa"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "louden"
+crate-type = ["cdylib"]
+
+[dependencies]
+louden-core = { path = "../core" }

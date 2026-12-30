@@ -1,0 +1,13 @@
+[package]
+name = "louden-cli"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "louden"
+path = "src/main.rs"
+
+[dependencies]
+louden-core = { path = "../core" }
+hound = "3.5"
