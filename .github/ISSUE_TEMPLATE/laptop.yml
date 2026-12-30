@@ -1,0 +1,42 @@
+name: Works / doesn't work on my laptop
+description: Tell me how Louden does on your laptop
+title: "[laptop] "
+labels: [laptop]
+body:
+  - type: dropdown
+    id: result
+    attributes:
+      label: Does it work?
+      options:
+        - Works
+        - Works with problems
+        - Doesn't work
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Laptop model
+      placeholder: ASUS Zenbook UX5401ZAS
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distro and version
+    validations:
+      required: true
+  - type: input
+    id: pipewire
+    attributes:
+      label: PipeWire version
+      description: Run `pipewire --version`
+    validations:
+      required: true
+  - type: textarea
+    id: sound
+    attributes:
+      label: What do you hear?
+      description: Compared with Louden off. Say if you imported a tuning, and at what volume you listened.
+    validations:
+      required: true

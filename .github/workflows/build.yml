@@ -1,0 +1,48 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - run: shellcheck -x ./*.sh
+      - name: Test the tuning import
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-scipy
+          python3 tests/test_import.py
+      - name: Build the download
+        run: |
+          ./build.sh
+          mkdir louden
+          cp -R target/release/liblouden.so install.sh uninstall.sh common.sh import-tuning.py config docs \
+            README.md CHANGELOG.md LICENSE LICENSE.GPL louden/
+          tar czf louden-x86_64.tar.gz louden
+      - uses: actions/upload-artifact@v7
+        with:
+          name: louden-x86_64
+          path: louden-x86_64.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: louden-x86_64
+      - run: gh release create "$GITHUB_REF_NAME" louden-x86_64.tar.gz --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md."
+        env:
+          GH_TOKEN: ${{ github.token }}
