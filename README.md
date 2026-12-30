@@ -70,7 +70,7 @@ The 8-band limiter alone, on an i5-12500H in Balanced mode. Both had the same se
 
 - Tested on one laptop.
 - No surround, no voice boost.
-- After a loud scene, quiet sound takes about 5 to 10 seconds to come back up.
+- After a loud scene, quiet sound takes about 5 to 13 seconds to come back up.
 - The 8-band limiter listens to left and right together. Sound on one side only, or in opposite phase, is not fully held.
 - Peaks stop at about -1 dB. Peaks between samples can go slightly over.
 - If your headphone jack shares an output with the speakers, headphones go through Louden too.
@@ -81,7 +81,7 @@ Too much volume can damage small speakers. Start low, and use it at your own ris
 
 | Laptop | System | Result | Reported by |
 |---|---|---|---|
-| ASUS Zenbook UX5401ZAS | Garuda Linux, PipeWire 1.6.12 | Works, imported tuning with lower limits | [VeerajSai](docs/benchmarks.md) |
+| ASUS Zenbook UX5401ZAS | Garuda Linux, PipeWire 1.6.12 | Speakers work, headphones not tested | [VeerajSai](docs/benchmarks.md) |
 
 To add yours, [fill in this form](https://github.com/VeerajSai/louden/issues/new?template=laptop.yml), also if it doesn't work.
 
