@@ -1,0 +1,21 @@
+# "optional" components are never loaded by themselves, and a "required" script that fails would stop WirePlumber.
+# So an empty component is required, and it wants the script.
+wireplumber.components = [
+  {
+    name = louden-default.lua, type = script/lua
+    provides = hooks.louden-default
+  }
+  {
+    type = virtual, provides = louden-default
+    wants = [ hooks.louden-default ]
+  }
+]
+wireplumber.profiles = {
+  main = { louden-default = required }
+}
+monitor.alsa.rules = [
+  {
+    matches = [ { node.name = "@SPEAKER@" } ]
+    actions = { update-props = { node.description = "Speakers (without Louden)" } }
+  }
+]

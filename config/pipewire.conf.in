@@ -1,0 +1,76 @@
+# Louden: auto volume -> speaker EQ -> 8-band limiter -> peak limiter -> speakers.
+# The volume slider and mute act right before the limiters, so the limits hold at any volume, also above 100%.
+# Written by install.sh. Settings are in docs/settings.md; change them in controls.conf and run install.sh again.
+context.modules = [
+    {
+        name = "libpipewire-module-filter-chain"
+        flags = [ "ifexists" "nofail" ]
+        args = {
+            node.description = "Speakers (Louden)"
+            media.name = "Speakers (Louden)"
+            filter.graph = {
+                nodes = [ {
+                    type = "ladspa"
+                    name = "pre"
+                    plugin = "@DIR@/liblouden.so"
+                    label = "louden_pre"
+                } {
+                    #eq {
+                    type = "builtin"
+                    name = "eq_l"
+                    label = "convolver"
+                    config = { filename = "@DIR@/eq.wav" channel = 0 }
+                } {
+                    type = "builtin"
+                    name = "eq_r"
+                    label = "convolver"
+                    config = { filename = "@DIR@/eq.wav" channel = 1 }
+                } {
+                    #} eq
+                    type = "ladspa"
+                    name = "post"
+                    plugin = "@DIR@/liblouden.so"
+                    label = "louden_post"
+                    control = {
+                        @CONTROLS@
+                    }
+                } ]
+                links = [
+                    #eq {
+                    { output = "pre:out_l" input = "eq_l:In" }
+                    { output = "pre:out_r" input = "eq_r:In" }
+                    { output = "eq_l:Out" input = "post:in_l" }
+                    { output = "eq_r:Out" input = "post:in_r" }
+                    #} eq
+                    #flat {
+                    { output = "pre:out_l" input = "post:in_l" }
+                    { output = "pre:out_r" input = "post:in_r" }
+                    #} flat
+                ]
+                inputs = [ "pre:in_l" "pre:in_r" ]
+                outputs = [ "post:out_l" "post:out_r" ]
+                capture.volumes = [
+                    { control = "post:vol_l" }
+                    { control = "post:vol_r" }
+                ]
+            }
+            audio.channels = 2
+            audio.position = [ "FL" "FR" ]
+            capture.props = {
+                node.name = "effect_input.louden"
+                media.class = "Audio/Sink"
+                device.icon-name = "audio-speakers"
+                # above the plain speaker output, below wired headphones
+                priority.session = 1050
+                node.link-group = "louden"
+            }
+            playback.props = {
+                node.name = "effect_output.louden"
+                # no node.dont-reconnect: WirePlumber would stop Louden if it starts before the speaker output exists
+                target.object = "@SPEAKER@"
+                node.passive = true
+                node.link-group = "louden"
+            }
+        }
+    }
+]
