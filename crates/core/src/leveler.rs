@@ -233,6 +233,7 @@ impl Leveler {
             self.long_p = self.mom.iter().sum::<f32>() * 0.25;
             self.quiet_blocks = 0;
             self.gated = false;
+            self.catch_up = true; // the scene did change, so get to the right level quickly
         }
         if self.gated {
             if self.event {
@@ -428,6 +429,24 @@ mod tests {
             }
         }
         assert!((l.gain_db() - 9.0).abs() < 0.1, "gain {}", l.gain_db());
+    }
+
+    #[test]
+    fn a_quieter_scene_is_right_within_seconds() {
+        let mut l = Leveler::new(48000.0, 5.0, &defaults());
+        let mut seed = 1u32;
+        let mut play = |amp: f32, secs: usize| {
+            for _ in 0..48000 * secs {
+                seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+                let v = amp * (seed as i32 as f32 / 2147483648.0);
+                l.tick([v, v], 1.0, false);
+            }
+            l.gain_db()
+        };
+        play(0.3, 12);
+        let after_7s = play(0.3 * 0.056_234, 7); // 25 dB quieter
+        let last = play(0.3 * 0.056_234, 20);
+        assert!((after_7s - last).abs() < 3.0, "{after_7s} vs {last}");
     }
 
     #[test]

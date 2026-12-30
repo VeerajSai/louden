@@ -154,9 +154,9 @@ impl Post {
             let v = self.params[VOL + c];
             if v.is_finite() { v.clamp(0.0, 10.0) } else { 0.0 }
         });
-        for c in 0..2 {
-            if !self.vol[c].is_finite() {
-                self.vol[c] = target[c];
+        for (v, t) in self.vol.iter_mut().zip(target) {
+            if !v.is_finite() {
+                *v = t;
             }
         }
         let len = inl.len().min(inr.len()).min(outl.len()).min(outr.len());

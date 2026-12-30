@@ -11,7 +11,7 @@ Louden is a small PipeWire filter for Linux laptop speakers that sound quiet or 
 
 - Quiet scenes come up by as much as 12 dB, loud ones come down.
 - With your laptop's tuning, eight limiters hold back the notes that make small speakers buzz.
-- It works for every app. There is no window and no extra process.
+- It works for every app, with no window and no extra process.
 - It costs about 1.1% of one P-core while playing and 0% when idle, 3 to 5 MB of RAM, 0.1 MB of disk and 8.3 ms of delay ([how I measured](docs/benchmarks.md)).
 
 ## Install
@@ -45,7 +45,7 @@ If Louden can't reproduce the tuning, the import says why and changes nothing. M
 
 ## How it works
 
-**Auto volume.** It measures loudness the way broadcasters do (ITU-R BS.1770) and moves it toward -14 LUFS. A short bang does not turn down the quiet scene after it.
+**Auto volume.** It measures loudness the way broadcasters do (ITU-R BS.1770) and moves it toward -14 LUFS. After a short bang, quiet sound is back within 2 seconds.
 
 **EQ.** Your tuning becomes one short impulse response, played by PipeWire's own convolver.
 
@@ -60,7 +60,7 @@ If Louden can't reproduce the tuning, the import says why and changes nothing. M
 | P-core | 29 ns | 570 ns |
 | E-core | 91 ns | 1368 ns |
 
-This is the 8-band limiter alone, on an i5-12500H in Balanced mode. Both had the same settings, and their output was within 0.2 dB. To repeat it on CPUs 2 and 12:
+The 8-band limiter alone, on an i5-12500H in Balanced mode. Both had the same settings, and their output was within 0.2 dB. To repeat it on CPUs 2 and 12:
 
 ```sh
 ./build.sh && python3 bench/vs_lsp.py 2 12
@@ -68,8 +68,9 @@ This is the 8-band limiter alone, on an i5-12500H in Balanced mode. Both had the
 
 ## When not to use this
 
-- I have tested it on one laptop.
-- It has no surround and no voice boost.
+- Tested on one laptop.
+- No surround, no voice boost.
+- After a loud scene, quiet sound takes about 5 to 10 seconds to come back up.
 - The 8-band limiter listens to left and right together. Sound on one side only, or in opposite phase, is not fully held.
 - Peaks stop at about -1 dB. Peaks between samples can go slightly over.
 - If your headphone jack shares an output with the speakers, headphones go through Louden too.
