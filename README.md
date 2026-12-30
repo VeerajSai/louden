@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src=".github/assets/hero.webp" alt="Louden. Louder, more even laptop speakers on Linux." width="100%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/social-preview.png">
+  <source type="image/avif" srcset=".github/assets/intro.avif">
+  <img src=".github/assets/hero.webp" alt="Louden. Louder, more even laptop speakers on Linux." width="100%">
+</picture>
 
 [![build](https://img.shields.io/github/actions/workflow/status/VeerajSai/louden/build.yml?branch=main&style=flat-square&labelColor=0B0B0C&color=FF6A00)](https://github.com/VeerajSai/louden/actions/workflows/build.yml)
 [![release](https://img.shields.io/github/v/release/VeerajSai/louden?style=flat-square&labelColor=0B0B0C&color=FF6A00)](https://github.com/VeerajSai/louden/releases/latest)
@@ -11,8 +15,6 @@
 </div>
 
 Louden is a small PipeWire filter for Linux laptop speakers that sound quiet or tinny. It evens out the volume, and with your laptop's own tuning it also corrects the sound and holds back buzz.
-
-https://github.com/user-attachments/assets/3eaa69b3-9605-4229-bc3b-dcac7553c44d
 
 <p align="center"><img src=".github/assets/levels.webp" alt="Loudness of a test signal with a quiet, a normal and a loud part. The gap between quiet and loud is 18 dB without Louden and 2 dB with it." width="100%"></p>
 
