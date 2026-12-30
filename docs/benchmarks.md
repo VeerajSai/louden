@@ -28,6 +28,14 @@ The biggest difference between the two outputs, in 1/3-octave bands from 50 Hz t
 Louden updates the band gains every 16 samples instead of every sample, which saves time. Under heavy limiting the two
 outputs differ more, as the table shows. LSP's compressor can also do much more than this one job.
 
+## Auto volume
+
+I ran a 23-second test signal through the auto volume offline: 9 s quiet, 7 s normal, 7 s loud. It is a test signal, not
+music. The gap between the quiet and the loud part went from 17.8 dB to 1.6 dB, in BS.1770 loudness of each whole part.
+
+The result depends on the level: with pink noise and the same gap, I measured 2.4 to 8.2 dB, because the boost stops at
+12 dB.
+
 ## CPU while playing: about 1.1% of one P-core
 
 Looped pink noise at a 1024-sample buffer, in 60-second windows. I read the CPU time of PipeWire, pipewire-pulse and
